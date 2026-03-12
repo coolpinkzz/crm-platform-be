@@ -1,23 +1,17 @@
-import express from "express";
 import dotenv from "dotenv";
-import helmet from "helmet";
-import cors from "cors";
-import authRoutes from "./modules/auth/auth.routes";
-import orgRoutes from './modules/organization/organization.routes';
-import staffRoutes from './modules/staff/staff.routes';
-import memberRoutes from './modules/members/member.routes';
+import app from "./app";
+import { connectDB } from "./config/db";
+
 dotenv.config();
-const app = express();
 
-app.use(cors());
-app.use(helmet());
-app.use(express.json());
+const PORT = process.env.PORT;
 
-app.use("/auth", authRoutes);
-app.use('/org',orgRoutes);
-app.use("/staff",staffRoutes);
-app.use("/members",memberRoutes);
+const startServer = async () => {
+  await connectDB();
 
-app.listen(process.env.PORT, () => {
-  console.log("App is running on PORT:", process.env.PORT);
-});
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+};
+
+startServer();

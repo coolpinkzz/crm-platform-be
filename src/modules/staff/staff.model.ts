@@ -1,5 +1,12 @@
 import mongoose from "mongoose";
 
+export enum StaffRole {
+  ADMIN = "admin",
+  MANAGER = "manager",
+  TRAINER = "trainer",
+  RECEPTIONIST = "receptionist",
+}
+
 const staffSchema = new mongoose.Schema(
   {
     name: {
@@ -19,8 +26,8 @@ const staffSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["admin", "manager", "trainer", "teacher", "receptionist"],
-      required: true,
+      enum: Object.values(StaffRole),
+      default: StaffRole.TRAINER,
     },
     organizationId: {
       type: mongoose.Schema.Types.ObjectId,

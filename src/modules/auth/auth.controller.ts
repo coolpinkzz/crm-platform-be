@@ -16,7 +16,7 @@ export const register = async (req: Request, res: Response) => {
   const hashed = await hashPassword(password);
 
   const admin = await Staff.create({
-    name: orgName,
+    name: ownerName,
     email,
     password: hashed,
     role: "admin",
