@@ -1,5 +1,4 @@
-import mongoose from 'mongoose';
-
+import mongoose from "mongoose";
 
 const memberSchema = new mongoose.Schema(
   {
@@ -14,6 +13,7 @@ const memberSchema = new mongoose.Schema(
     },
     gender: {
       type: String,
+      enum: ["Male", "Female"],
     },
     dateOfBirth: {
       type: Date,
@@ -44,7 +44,7 @@ const memberSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps:true
+    timestamps: true,
   },
 );
 

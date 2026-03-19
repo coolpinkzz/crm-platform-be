@@ -1,11 +1,20 @@
 import { hashPassword } from "../../utils/hash";
-import Staff from "./staff.model";
+import Staff, { StaffRole } from "./staff.model";
 import { StaffDataProps } from "./staff.types";
 
 export const createStaffService = async (
   data: StaffDataProps,
   organizationId: string,
 ) => {
+  if (data.role === StaffRole.ADMIN) {
+    throw new Error("Admin role cannot be created from here");
+  }
+
+  const existingStaff = await Staff.findOne({ email: data.email, organizationId });
+  if (existingStaff) {
+    throw new Error("Staff with this email already exists");
+  }
+
   const hashedPassword = await hashPassword(data.password);
 
   const staff = await Staff.create({
@@ -25,7 +34,7 @@ export const getStaffService = async (organizationId: string) => {
   return staffList;
 };
 
-export const getSingleStaff = async (
+export const getSingleStaffService = async (
   StaffId: string,
   organizationId: string,
 ) => {

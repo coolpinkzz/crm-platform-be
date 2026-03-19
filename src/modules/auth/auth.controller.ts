@@ -5,31 +5,45 @@ import Staff from "../staff/staff.model";
 import { generateToken } from "../../utils/jwt";
 
 export const register = async (req: Request, res: Response) => {
-  const { orgName, email, password, ownerName } = req.body;
+  try {
+    const { orgName, email, password, ownerName } = req.body;
 
-  const org = await organization.create({
-    name: orgName,
-    email,
-    ownerName,
-  });
+    const existingOrg = await organization.findOne({ email });
+    if (existingOrg) {
+      return res.status(409).json({ message: "Organization with this email already exists" });
+    }
 
-  const hashed = await hashPassword(password);
+    const existingStaff = await Staff.findOne({ email });
+    if (existingStaff) {
+      return res.status(409).json({ message: "User with this email already exists" });
+    }
 
-  const admin = await Staff.create({
-    name: ownerName,
-    email,
-    password: hashed,
-    role: "admin",
-    organizationId: org._id,
-  });
+    const org = await organization.create({
+      name: orgName,
+      email,
+      ownerName,
+    });
 
-  const token = generateToken({
-    userId: admin._id,
-    organizationId: org._id,
-    role: "admin",
-  });
+    const hashed = await hashPassword(password);
 
-  res.json({ token, user: admin });
+    const admin = await Staff.create({
+      name: ownerName,
+      email,
+      password: hashed,
+      role: "admin",
+      organizationId: org._id,
+    });
+
+    const token = generateToken({
+      userId: admin._id,
+      organizationId: org._id,
+      role: "admin",
+    });
+
+    res.status(201).json({ token, user: admin });
+  } catch (error: any) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
 export const login = async (req: Request, res: Response) => {

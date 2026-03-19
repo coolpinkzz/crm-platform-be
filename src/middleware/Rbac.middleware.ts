@@ -7,7 +7,7 @@ export const authorize =
 
     if (!allowedRoles.includes(role)) {
       return res.status(403).json({
-        message: "Forbidden",
+        message: "Forbidden. You cannot have access the view the data",
       });
     }
     next();

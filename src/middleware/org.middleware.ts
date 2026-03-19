@@ -3,11 +3,11 @@
 import { NextFunction } from "express";
 
 export const orgFilter = (req: any, res: any, next: NextFunction) => {
-  if (!req.user?.organizationId) {
+  if (!req.users?.organizationId) {
     return res.status(403).json({ message: "Organization missing" });
   }
 
-  req.organizationId = req.user.organizationId;
+  req.user = req.users;
 
   next();
 };
